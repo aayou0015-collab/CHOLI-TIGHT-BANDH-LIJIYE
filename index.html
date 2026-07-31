@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120313">
+<title>The Ultimate Girlfriend Day Challenge ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hearts"></div>
+
+<section id="passwordScreen" class="screen active">
+  <div class="card">
+    <div class="emoji">🔐❤️</div>
+    <div class="tag">PRIVATE LOVE CHALLENGE</div>
+    <h1>THE ULTIMATE<br><span>GIRLFRIEND DAY</span></h1>
+    <p>Sirf <b>Riyu</b> ke liye secret challenge. 😏</p>
+    <input id="password" type="password" inputmode="numeric" maxlength="20" placeholder="Enter password">
+    <button onclick="unlock()">UNLOCK ❤️</button>
+    <div id="passError" class="error"></div>
+  </div>
+</section>
+
+<section id="welcomeScreen" class="screen">
+  <div class="card">
+    <div class="emoji">💐😂❤️</div>
+    <div class="tag">WELCOME RIYU</div>
+    <h1>Swagat hai aapka<br><span>is mahaan Girlfriend Day ceremony mein...</span></h1>
+    <p class="welcome">jahan aapko officially <b>meri girlfriend hone ka certificate</b> diya jayega! 😂❤️</p>
+
+    <div class="box">
+      <h3>🎯 GAME RULES</h3>
+      <p>❤️ Har sawaal ke liye sirf <b>1 mauka</b>.</p>
+      <p>⭐ Har sahi jawab = <b>1 point</b>.</p>
+      <p>❌ Galat jawab = secret task / punishment.</p>
+      <p>⏱️ Har question ke liye <b>60 seconds</b>.</p>
+      <p>🔒 Galat answer ya time-up par task unlock hoga.</p>
+      <p>✅ <b>Task complete hone ke baad hi next question unlock hoga.</b></p>
+      <p>🎁 10/10 = Special Gift + Certificate.</p>
+    </div>
+
+    <div class="warning">😂 Timer chalega, dimaag chalega… aur galat jawab hua toh punishment bhi chalega! 🔒</div>
+    <button onclick="startGame()">START CHALLENGE ❤️</button>
+  </div>
+</section>
+
+<section id="gameScreen" class="screen">
+  <div class="card game">
+    <div class="top"><span id="qNum"></span><span id="score"></span></div>
+    <div class="timer"><b id="time">60</b><small>SEC</small></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="tag" id="round"></div>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <button id="submit" onclick="submitAnswer()">LOCK MY ANSWER ❤️</button>
+    <p id="note" class="note"></p>
+  </div>
+</section>
+
+
+<section id="funnyScreen" class="screen">
+  <div class="card">
+    <div class="emoji">😂❤️</div>
+    <div class="tag">CORRECT ANSWER!</div>
+    <h1>OHHH MADAM! <span>YOU GOT IT RIGHT!</span></h1>
+    <div class="announcement" id="funnyText"></div>
+    <p>Chalo, ek point tumhara... ab zyada khush mat hona. 😏😂</p>
+    <button onclick="nextAfterFunny()">NEXT QUESTION 🔓❤️</button>
+  </div>
+</section>
+
+<section id="midScreen" class="screen">
+  <div class="card">
+    <div class="emoji">🥹❤️</div>
+    <div class="tag">GIRLFRIEND DAY SPECIAL</div>
+    <h1>Riyu, <span>Ek Minute Ruko...</span></h1>
+    <div class="story">
+      <p>5 questions ho gaye... aur honestly, tum already kaafi dangerous girlfriend nikli ho. 😂❤️</p>
+      <p>Relationship mein perfect koi nahi hota, lekin tumhari ek cheez perfect hai — <b>mera saath dena.</b> 🥹</p>
+      <p>Har hasi, har nok-jhok, har silly moment aur har chhoti si memory mere liye special hai.</p>
+      <div class="announcement">🏆 RIYU = MERI FAVOURITE PERSON ❤️</div>
+      <p>Abhi certificate nahi milega... pehle remaining 5 questions survive karo. 😈😂</p>
+    </div>
+    <div class="twistBox">
+      <div class="tag">⏳ BIG TWIST</div>
+      <h2>Ab patience ka test hoga. 😈❤️</h2>
+      <p>Girlfriend Day special script padhne ke baad <b>1 HOUR WAIT</b> karna hoga.</p>
+      <p>Timer khatam hone se pehle Question 6 unlock nahi hoga. 🔒</p>
+      <div class="hourTimer"><b id="hourTime">60:00</b><small>WAITING FOR QUESTION 6</small></div>
+      <p id="waitMessage" class="note">No cheating, Ma Bubuu 😂❤️</p>
+    </div>
+    <button id="startWaitButton" onclick="startWait()">START 1 HOUR WAIT ⏳❤️</button>
+  </div>
+</section>
+
+<section id="hourWaitScreen" class="screen">
+  <div class="card">
+    <div class="emoji">⏳❤️</div>
+    <div class="tag">PATIENCE TEST</div>
+    <h1>QUESTION 6 <span>LOCKED 🔒</span></h1>
+    <p class="welcome">Ab 1 hour ka twist chalega. Browser band ho jaye tab bhi countdown real time ke hisaab se continue rahega. ❤️</p>
+    <div class="scoreCircle"><b id="waitText">60:00</b><small>TIME REMAINING</small></div>
+    <button id="waitButton" disabled>WAITING... ⏳❤️</button>
+  </div>
+</section>
+
+<section id="resultScreen" class="screen">
+  <div class="card">
+    <div class="emoji">🎊❤️</div>
+    <div class="tag">FINAL RESULT</div>
+    <h1>CHALLENGE<br><span>COMPLETE!</span></h1>
+    <div class="scoreCircle"><b id="finalScore">0/10</b><small>YOUR SCORE</small></div>
+    <div id="resultMessage" class="result"></div>
+    <table>
+      <tr><th>ROUND</th><th>SCORE</th><th>STATUS</th></tr>
+      <tr><td>Questions 1–5</td><td id="r1">0/5</td><td id="s1">—</td></tr>
+      <tr><td>Questions 6–10</td><td id="r2">0/5</td><td id="s2">—</td></tr>
+      <tr class="total"><td>TOTAL</td><td id="total">0/10</td><td>❤️</td></tr>
+    </table>
+    <button onclick="downloadAnswers()">DOWNLOAD FULL ANSWER REPORT 📋</button>
+    <button onclick="certificate()">UNLOCK CERTIFICATE 🏆</button>
+  </div>
+</section>
+
+<section id="certificateScreen" class="screen">
+  <div class="certificate">
+    <div class="certHearts">❤️ ✦ ❤️ ✦ ❤️</div>
+    <div class="tag dark">OFFICIAL LOVE CERTIFICATE</div>
+    <h1>BEST GIRLFRIEND<br><span>OF THE WORLD</span></h1>
+    <div class="trophy">🏆</div>
+    <p>This certificate is proudly presented to</p>
+    <div class="name">Riyu</div>
+    <p>For completing <b>The Ultimate Girlfriend Day Challenge</b><br>
+    and for being officially declared<br><b>MY FAVOURITE GIRLFRIEND ❤️</b></p>
+    <p class="certQuote">“Tum sirf meri girlfriend nahi ho,<br>
+    tum meri favourite notification, favourite smile,<br>
+    favourite person aur meri sabse khoobsurat habit ho. ❤️”</p>
+    <p>Issued with love, laughter, countless memories<br>
+    and a lifetime promise to keep choosing you. 🥹❤️</p>
+    <div class="signer">Aayu<br><small>Certificate Presenter &nbsp;•&nbsp; With Love ❤️</small></div>
+    <div class="certScore">FINAL SCORE: <b id="certScore">0/10</b></div>
+    <h3>Happy Girlfriend Day, Riyu! ❤️</h3>
+    <p>With endless love, hugs, madness and a lifetime membership. 😂❤️</p>
+    <button class="darkButton" onclick="downloadCertificate()">DOWNLOAD CERTIFICATE 📥🏆</button>
+    <button class="darkButton" onclick="celebrate()">CELEBRATE 🎉❤️</button>
+    <button class="downloadButton" onclick="downloadCertificate()">DOWNLOAD CERTIFICATE 📜</button>
+    <p class="downloadHint">Certificate ko save/share karne ke liye tap karo ❤️</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
